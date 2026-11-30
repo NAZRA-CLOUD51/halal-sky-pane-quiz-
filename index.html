@@ -16,10 +16,6 @@
       --success: #22c55e;
       --danger: #ef4444;
       --warn: #facc15;
-      --gate-red: #ef4444;
-      --gate-blue: #3b82f6;
-      --gate-yellow: #eab308;
-      --gate-green: #22c55e;
     }
 
     * {
@@ -82,23 +78,23 @@
       border: 1px solid var(--panel-border);
       backdrop-filter: blur(12px);
       border-radius: 14px;
-      padding: 9px 14px;
+      padding: 8px 13px;
       box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
       display: flex;
       flex-direction: column;
-      min-width: 92px;
+      min-width: 88px;
     }
 
     .hud-label {
       font-size: 10px;
       text-transform: uppercase;
-      letter-spacing: 0.11em;
+      letter-spacing: 0.1em;
       color: var(--text-muted);
       font-weight: 700;
     }
 
     .hud-value {
-      font-size: 17px;
+      font-size: 16px;
       font-weight: 800;
       color: var(--text-main);
       margin-top: 2px;
@@ -108,6 +104,7 @@
     .hud-value.accent { color: var(--accent-2); }
     .hud-value.good { color: #4ade80; }
     .hud-value.warn { color: #fde047; }
+    .hud-value.purple { color: #c4b5fd; }
 
     .hud-btn {
       pointer-events: auto;
@@ -116,7 +113,7 @@
       backdrop-filter: blur(12px);
       color: var(--text-main);
       border-radius: 12px;
-      padding: 10px 13px;
+      padding: 9px 12px;
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
@@ -136,18 +133,18 @@
 
     .env-banner {
       align-self: center;
-      background: rgba(8, 18, 42, 0.72);
-      border: 1px solid rgba(186, 230, 253, 0.24);
+      background: rgba(8, 18, 42, 0.76);
+      border: 1px solid rgba(186, 230, 253, 0.25);
       backdrop-filter: blur(8px);
       padding: 6px 16px;
       border-radius: 999px;
       font-size: 12px;
       font-weight: 700;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.05em;
       text-transform: uppercase;
       color: #e0f2fe;
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
-      transition: opacity 0.25s ease;
+      text-align: center;
     }
 
     /* Bottom-Left Glowing Analog Joystick */
@@ -246,12 +243,12 @@
       position: fixed;
       inset: 0;
       z-index: 40;
-      background: rgba(3, 8, 20, 0.72);
+      background: rgba(3, 8, 20, 0.74);
       backdrop-filter: blur(8px);
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 18px;
+      padding: 16px;
       overflow-y: auto;
     }
 
@@ -261,11 +258,11 @@
 
     .card {
       width: 100%;
-      max-width: 720px;
-      background: linear-gradient(165deg, rgba(11, 24, 54, 0.96), rgba(6, 13, 30, 0.97));
+      max-width: 760px;
+      background: linear-gradient(165deg, rgba(11, 24, 54, 0.97), rgba(6, 13, 30, 0.98));
       border: 1px solid rgba(125, 211, 252, 0.34);
       border-radius: 22px;
-      padding: 24px 26px;
+      padding: 22px 24px;
       box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65);
       max-height: 92vh;
       overflow-y: auto;
@@ -288,7 +285,7 @@
 
     h1 {
       margin: 10px 0 6px;
-      font-size: clamp(24px, 4vw, 34px);
+      font-size: clamp(22px, 3.8vw, 32px);
       font-weight: 900;
       letter-spacing: -0.02em;
       background: linear-gradient(90deg, #ffffff, #7dd3fc, #34d399);
@@ -297,19 +294,149 @@
     }
 
     .subtitle {
-      margin: 0 0 18px;
+      margin: 0 0 14px;
       color: var(--text-muted);
-      font-size: 14px;
+      font-size: 13.5px;
       line-height: 1.5;
     }
 
     .section-title {
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.09em;
       color: #93c5fd;
       margin: 14px 0 8px;
+    }
+
+    .mode-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .mode-option, .diff-option {
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      background: rgba(15, 31, 66, 0.68);
+      border-radius: 14px;
+      padding: 12px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-align: left;
+      color: #f8fafc;
+    }
+
+    .mode-option:hover, .diff-option:hover {
+      border-color: rgba(125, 211, 252, 0.65);
+      transform: translateY(-1px);
+    }
+
+    .mode-option.selected, .diff-option.selected {
+      border-color: #38bdf8;
+      background: rgba(14, 116, 144, 0.36);
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.45);
+    }
+
+    .opt-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: #f8fafc;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .opt-tag {
+      font-size: 10px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.18);
+      color: #7dd3fc;
+      text-transform: uppercase;
+    }
+
+    .opt-desc {
+      font-size: 11.5px;
+      color: #cbd5e1;
+      margin-top: 4px;
+      line-height: 1.38;
+    }
+
+    .career-banner-box {
+      margin-top: 10px;
+      padding: 11px 14px;
+      border-radius: 14px;
+      background: rgba(12, 26, 56, 0.88);
+      border: 1px solid rgba(125, 211, 252, 0.24);
+      font-size: 12.5px;
+      line-height: 1.45;
+    }
+
+    .career-bar-bg {
+      width: 100%;
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(30, 41, 59, 0.9);
+      overflow: hidden;
+      margin-top: 7px;
+    }
+
+    .career-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #38bdf8, #34d399);
+      transition: width 0.25s ease;
+    }
+
+    .team-setup-box {
+      margin-top: 10px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(12, 26, 56, 0.9);
+      border: 1px solid rgba(167, 139, 250, 0.35);
+      display: none;
+    }
+
+    .team-setup-box.show {
+      display: block;
+    }
+
+    .team-fields {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .field-group label {
+      font-size: 11px;
+      font-weight: 700;
+      color: #cbd5e1;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .field-input {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      background: rgba(6, 13, 31, 0.9);
+      color: #f8fafc;
+      font-size: 13px;
+      font-family: inherit;
+    }
+
+    .field-input:focus {
+      outline: none;
+      border-color: #38bdf8;
     }
 
     .diff-grid {
@@ -318,45 +445,11 @@
       gap: 10px;
     }
 
-    .diff-option {
-      border: 1px solid rgba(148, 163, 184, 0.28);
-      background: rgba(15, 31, 66, 0.65);
-      border-radius: 14px;
-      padding: 12px;
-      cursor: pointer;
-      transition: all 0.15s ease;
-      text-align: left;
-    }
-
-    .diff-option:hover {
-      border-color: rgba(125, 211, 252, 0.65);
-      transform: translateY(-1px);
-    }
-
-    .diff-option.selected {
-      border-color: #38bdf8;
-      background: rgba(14, 116, 144, 0.34);
-      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.45);
-    }
-
-    .diff-name {
-      font-size: 14px;
-      font-weight: 800;
-      color: #f8fafc;
-    }
-
-    .diff-desc {
-      font-size: 11.5px;
-      color: #cbd5e1;
-      margin-top: 4px;
-      line-height: 1.35;
-    }
-
     .legend-row {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 8px;
-      margin-top: 10px;
+      margin-top: 8px;
     }
 
     .gate-chip {
@@ -379,14 +472,14 @@
     }
 
     .btn-primary {
-      margin-top: 18px;
+      margin-top: 16px;
       width: 100%;
       padding: 14px 20px;
       border: none;
       border-radius: 14px;
       background: linear-gradient(90deg, #0284c7, #06b6d4, #10b981);
       color: #ffffff;
-      font-size: 15px;
+      font-size: 14.5px;
       font-weight: 800;
       letter-spacing: 0.04em;
       text-transform: uppercase;
@@ -400,25 +493,32 @@
       transform: translateY(-1px);
     }
 
-    .btn-primary:active {
-      transform: scale(0.99);
-    }
-
     /* Quiz Modal */
     .quiz-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
     }
 
     .quiz-progress {
       font-size: 12px;
       font-weight: 800;
       color: #7dd3fc;
-      letter-spacing: 0.07em;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
+    }
+
+    .active-auditor-tag {
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(139, 92, 246, 0.2);
+      border: 1px solid rgba(167, 139, 250, 0.45);
+      color: #ddd6fe;
     }
 
     .timer-pill {
@@ -449,7 +549,7 @@
       background: rgba(30, 41, 59, 0.9);
       border-radius: 999px;
       overflow: hidden;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .timer-bar {
@@ -460,17 +560,17 @@
     }
 
     .question-text {
-      font-size: clamp(17px, 2.5vw, 21px);
+      font-size: clamp(16px, 2.4vw, 20px);
       font-weight: 800;
       line-height: 1.38;
       color: #ffffff;
-      margin: 0 0 16px;
+      margin: 0 0 14px;
     }
 
     .choices-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 10px;
+      gap: 9px;
     }
 
     .choice-btn {
@@ -479,12 +579,12 @@
       gap: 12px;
       width: 100%;
       text-align: left;
-      padding: 12px 14px;
+      padding: 11px 14px;
       border-radius: 14px;
       border: 1px solid rgba(148, 163, 184, 0.28);
       background: rgba(15, 29, 58, 0.82);
       color: #f8fafc;
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 600;
       line-height: 1.4;
       cursor: pointer;
@@ -525,8 +625,8 @@
     }
 
     .feedback-box {
-      margin-top: 14px;
-      padding: 13px 15px;
+      margin-top: 12px;
+      padding: 12px 14px;
       border-radius: 14px;
       background: rgba(10, 22, 46, 0.92);
       border: 1px solid rgba(125, 211, 252, 0.3);
@@ -544,20 +644,20 @@
     }
 
     .feedback-note {
-      font-size: 13px;
+      font-size: 12.5px;
       color: #cbd5e1;
       line-height: 1.45;
     }
 
     .btn-next {
-      margin-top: 12px;
-      padding: 11px 18px;
+      margin-top: 10px;
+      padding: 10px 16px;
       border: none;
       border-radius: 12px;
       background: #0284c7;
       color: #fff;
       font-weight: 800;
-      font-size: 13px;
+      font-size: 12.5px;
       letter-spacing: 0.04em;
       text-transform: uppercase;
       cursor: pointer;
@@ -570,50 +670,65 @@
     /* Scorecard */
     .score-summary {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin: 14px 0;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 9px;
+      margin: 12px 0;
     }
 
     .stat-box {
       background: rgba(15, 28, 56, 0.85);
       border: 1px solid rgba(148, 163, 184, 0.24);
       border-radius: 14px;
-      padding: 12px;
+      padding: 10px;
       text-align: center;
     }
 
     .stat-num {
-      font-size: 22px;
+      font-size: 19px;
       font-weight: 900;
       color: #38bdf8;
     }
 
     .stat-lbl {
-      font-size: 11px;
+      font-size: 10.5px;
       color: #94a3b8;
       text-transform: uppercase;
-      letter-spacing: 0.07em;
+      letter-spacing: 0.06em;
       margin-top: 3px;
       font-weight: 700;
     }
 
+    .roster-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .roster-card {
+      padding: 9px 11px;
+      border-radius: 12px;
+      background: rgba(15, 27, 54, 0.88);
+      border: 1px solid rgba(167, 139, 250, 0.25);
+      font-size: 12px;
+    }
+
     .review-list {
-      margin-top: 12px;
+      margin-top: 10px;
       display: flex;
       flex-direction: column;
       gap: 8px;
-      max-height: 240px;
+      max-height: 210px;
       overflow-y: auto;
       padding-right: 4px;
     }
 
     .review-item {
-      padding: 10px 12px;
+      padding: 9px 12px;
       border-radius: 12px;
       background: rgba(13, 25, 50, 0.82);
       border-left: 4px solid #38bdf8;
-      font-size: 12.5px;
+      font-size: 12px;
       line-height: 1.4;
     }
 
@@ -623,14 +738,14 @@
     .action-row {
       display: flex;
       gap: 10px;
-      margin-top: 16px;
+      margin-top: 14px;
       flex-wrap: wrap;
     }
 
     .action-row .btn-primary {
       margin-top: 0;
       flex: 1;
-      min-width: 180px;
+      min-width: 170px;
     }
 
     .btn-secondary {
@@ -650,10 +765,10 @@
       background: rgba(23, 47, 92, 0.95);
     }
 
-    @media (max-width: 680px) {
-      .diff-grid { grid-template-columns: 1fr; }
+    @media (max-width: 720px) {
+      .mode-grid, .diff-grid, .team-fields { grid-template-columns: 1fr; }
       .legend-row { grid-template-columns: repeat(2, 1fr); }
-      .score-summary { grid-template-columns: 1fr; }
+      .score-summary { grid-template-columns: repeat(2, 1fr); }
       .control-hint-right { display: none; }
       #joystickZone {
         left: 16px;
@@ -684,7 +799,7 @@
     <div class="hud-top">
       <div class="hud-group">
         <div class="hud-pill">
-          <span class="hud-label">Score</span>
+          <span class="hud-label" id="hudScoreLabel">Score</span>
           <span class="hud-value accent" id="hudScore">0</span>
         </div>
         <div class="hud-pill">
@@ -696,12 +811,17 @@
           <span class="hud-value good" id="hudStreak">0</span>
         </div>
         <div class="hud-pill">
-          <span class="hud-label">Environment</span>
+          <span class="hud-label">Career Rank</span>
+          <span class="hud-value purple" id="hudCareerRank">Cadet</span>
+        </div>
+        <div class="hud-pill">
+          <span class="hud-label">Sector</span>
           <span class="hud-value warn" id="hudEnvShort">1/8</span>
         </div>
       </div>
 
       <div class="hud-group">
+        <button class="hud-btn" id="btnModeMenu" title="Change Career Mode">🧭 Mode</button>
         <button class="hud-btn" id="btnSound" title="Toggle Sound">🔊 Sound: ON</button>
         <button class="hud-btn" id="btnRestartHud" title="Restart Flight">↻ Restart</button>
       </div>
@@ -722,35 +842,82 @@
   <div class="control-hint-right">
     <strong>Fly Through Colored Sky Gates</strong><br />
     Drag bottom-left stick or use <strong>WASD / Arrow Keys</strong><br />
-    <strong>Space</strong>: Boost • <strong>1–4</strong>: Quick Answer in Quiz
+    <strong>Space</strong>: Boost • <strong>1–4 / A–D</strong>: Answer in Quiz
   </div>
 
-  <!-- Start / Mission Briefing Modal -->
+  <!-- Start / Career Mode Selection Modal -->
   <div class="overlay" id="startOverlay">
     <div class="card">
-      <span class="badge">MPPHM (Domestic) 2020 (Amendment) • 3D Arcade Flight Quiz</span>
+      <span class="badge">MPPHM (Domestic) 2020 (Amendment) • Solo &amp; Team Career Flight</span>
       <h1>HALAL SKY QUIZ: AUDIT FLIGHT</h1>
       <p class="subtitle">
-        Pilot your audit aircraft through 3D sky gates, answer <strong>8 sanitation &amp; halal hygiene audit questions</strong> under a <strong>15-second</strong> timer, and fly across <strong>8 dynamic 3D environments</strong>.
+        Fly through 3D sky gates across <strong>8 sectors</strong> and answer <strong>8 sanitation &amp; halal audit questions</strong> under a <strong>15-second</strong> timer with <strong>randomly shuffled A, B, C, and D choices</strong>.
       </p>
 
-      <div class="section-title">Select Flight Difficulty</div>
-      <div class="diff-grid" id="diffGrid">
-        <div class="diff-option selected" data-diff="easy">
-          <div class="diff-name">Easy • Cadet Flight</div>
-          <div class="diff-desc">Gentle gate speed, wider flight corridor, relaxed cruising rhythm.</div>
+      <div class="section-title">1. Choose Career Mode</div>
+      <div class="mode-grid" id="modeGrid">
+        <div class="mode-option selected" data-mode="solo">
+          <div class="opt-title">
+            <span>Solo Career Mode</span>
+            <span class="opt-tag">Personal XP</span>
+          </div>
+          <div class="opt-desc">Build your individual audit career XP, unlock personal ranks, and chase high accuracy.</div>
         </div>
-        <div class="diff-option" data-diff="medium">
-          <div class="diff-name">Medium • Inspector Flight</div>
-          <div class="diff-desc">Brisker forward speed, tighter alignment, balanced challenge.</div>
-        </div>
-        <div class="diff-option" data-diff="hard">
-          <div class="diff-name">Hard • Chief Auditor</div>
-          <div class="diff-desc">High-speed approach, nimble steering required, maximum score bonus.</div>
+        <div class="mode-option" data-mode="team">
+          <div class="opt-title">
+            <span>Team Career Mode</span>
+            <span class="opt-tag">Squad Pool</span>
+          </div>
+          <div class="opt-desc">Fly as an audit squad, pool points into a shared team career rank, and rotate auditors per question.</div>
         </div>
       </div>
 
-      <div class="section-title">4 Colored Sky Gates (Randomly Shuffled A–D Answers)</div>
+      <!-- Solo Career Progress Banner -->
+      <div class="career-banner-box" id="soloCareerBanner">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <strong id="soloRankTitle">Solo Rank: Junior Audit Cadet</strong>
+          <span id="soloXpSummary" style="color:#7dd3fc;font-weight:800;">0 XP • 0 Missions</span>
+        </div>
+        <div class="career-bar-bg">
+          <div class="career-bar-fill" id="soloXpBar"></div>
+        </div>
+      </div>
+
+      <!-- Team Career Setup Box -->
+      <div class="team-setup-box" id="teamSetupBox">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <strong style="color:#ddd6fe;">Team Career Configuration</strong>
+          <span id="teamRankSummary" style="color:#c4b5fd;font-weight:800;font-size:12px;">Team Rank: Field Squad</span>
+        </div>
+        <div class="team-fields">
+          <div class="field-group">
+            <label for="teamNameInput">Audit Team Name</label>
+            <input type="text" id="teamNameInput" class="field-input" value="Halal Sky Squad" maxlength="28" />
+          </div>
+          <div class="field-group">
+            <label for="teamMembersInput">Squad Members (Comma Separated, 2–6)</label>
+            <input type="text" id="teamMembersInput" class="field-input" value="Aiman, Nurul, Faris, Hana" maxlength="90" />
+          </div>
+        </div>
+      </div>
+
+      <div class="section-title">2. Select Flight Difficulty</div>
+      <div class="diff-grid" id="diffGrid">
+        <div class="diff-option selected" data-diff="easy">
+          <div class="opt-title"><span>Easy • Cadet</span></div>
+          <div class="opt-desc">Gentle speed, relaxed steering, 1.0x score multiplier.</div>
+        </div>
+        <div class="diff-option" data-diff="medium">
+          <div class="opt-title"><span>Medium • Inspector</span></div>
+          <div class="opt-desc">Brisker speed, sharper control, 1.25x score multiplier.</div>
+        </div>
+        <div class="diff-option" data-diff="hard">
+          <div class="opt-title"><span>Hard • Chief Auditor</span></div>
+          <div class="opt-desc">High-speed approach, nimble steering, 1.5x score multiplier.</div>
+        </div>
+      </div>
+
+      <div class="section-title">3. Sky Gates (Randomly Shuffled A–D Choices)</div>
       <div class="legend-row">
         <div class="gate-chip"><span class="dot" style="background:#ef4444;box-shadow:0 0 10px #ef4444;"></span>RED Gate</div>
         <div class="gate-chip"><span class="dot" style="background:#3b82f6;box-shadow:0 0 10px #3b82f6;"></span>BLUE Gate</div>
@@ -758,7 +925,7 @@
         <div class="gate-chip"><span class="dot" style="background:#22c55e;box-shadow:0 0 10px #22c55e;"></span>GREEN Gate</div>
       </div>
 
-      <button class="btn-primary" id="btnStartFlight">Launch Audit Flight</button>
+      <button class="btn-primary" id="btnStartFlight">Launch Audit Career Flight</button>
     </div>
   </div>
 
@@ -767,6 +934,7 @@
     <div class="card">
       <div class="quiz-top">
         <span class="quiz-progress" id="quizProgress">Audit Check 1 of 8 • Gate Passed</span>
+        <span class="active-auditor-tag" id="activeAuditorTag">Solo Auditor</span>
         <span class="timer-pill" id="quizTimerText">15.0s</span>
       </div>
       <div class="timer-bar-wrap">
@@ -785,16 +953,14 @@
   <!-- Victory / Scorecard Modal -->
   <div class="overlay hidden" id="endOverlay">
     <div class="card">
-      <span class="badge">Audit Flight Complete • All 8 Sectors Cleared</span>
-      <h1>MISSION SCORECARD</h1>
-      <p class="subtitle" id="endRankSubtitle">
-        You completed all 8 MPPHM (Domestic) 2020 (Amendment) sanitation audit checkpoints!
-      </p>
+      <span class="badge" id="endBadge">Career Mission Complete • All 8 Sectors Cleared</span>
+      <h1 id="endTitle">CAREER MISSION SCORECARD</h1>
+      <p class="subtitle" id="endRankSubtitle"></p>
 
       <div class="score-summary">
         <div class="stat-box">
           <div class="stat-num" id="finalScore">0</div>
-          <div class="stat-lbl">Total Score</div>
+          <div class="stat-lbl" id="finalScoreLabel">Mission Score</div>
         </div>
         <div class="stat-box">
           <div class="stat-num" id="finalAccuracy">0/8</div>
@@ -804,13 +970,23 @@
           <div class="stat-num" id="finalBestStreak">0</div>
           <div class="stat-lbl">Best Streak</div>
         </div>
+        <div class="stat-box">
+          <div class="stat-num" id="finalCareerRank" style="font-size:15px;">Cadet</div>
+          <div class="stat-lbl">Career Rank</div>
+        </div>
+      </div>
+
+      <div id="teamRosterSection" style="display:none;">
+        <div class="section-title">Squad Member Contributions</div>
+        <div class="roster-grid" id="rosterGrid"></div>
       </div>
 
       <div class="section-title">Halal Audit Review Log</div>
       <div class="review-list" id="reviewList"></div>
 
       <div class="action-row">
-        <button class="btn-primary" id="btnPlayAgain">Fly Again</button>
+        <button class="btn-primary" id="btnPlayAgain">Fly Next Career Mission</button>
+        <button class="btn-secondary" id="btnChangeModeEnd">Switch Mode</button>
         <button class="btn-secondary" id="btnCopyResult">Copy Result</button>
       </div>
     </div>
@@ -1014,9 +1190,9 @@
     ];
 
     const DIFFICULTIES = {
-      easy:   { speed: 520, steerSpeed: 2.35, gateRadius: 118, scoreMult: 1.0, label: "Easy" },
-      medium: { speed: 680, steerSpeed: 2.75, gateRadius: 102, scoreMult: 1.25, label: "Medium" },
-      hard:   { speed: 840, steerSpeed: 3.15, gateRadius: 88,  scoreMult: 1.5, label: "Hard" }
+      easy:   { speed: 520, steerSpeed: 2.35, scoreMult: 1.0, label: "Easy" },
+      medium: { speed: 680, steerSpeed: 2.75, scoreMult: 1.25, label: "Medium" },
+      hard:   { speed: 840, steerSpeed: 3.15, scoreMult: 1.5, label: "Hard" }
     };
 
     const GATE_COLORS = [
@@ -1026,8 +1202,88 @@
       { key: "D", name: "GREEN",  hex: "#22c55e", glow: "rgba(34, 197, 94, 0.65)" }
     ];
 
+    const CAREER_RANKS = [
+      { minXp: 0,    nextXp: 800,  title: "Junior Audit Cadet" },
+      { minXp: 800,  nextXp: 1800, title: "Sanitation Flight Officer" },
+      { minXp: 1800, nextXp: 3200, title: "Senior Hygiene Inspector" },
+      { minXp: 3200, nextXp: 5000, title: "Lead Halal Compliance Captain" },
+      { minXp: 5000, nextXp: 8000, title: "Chief Halal Auditor" }
+    ];
+
     // =========================================================================
-    // 3. SOUND EFFECTS (WEB AUDIO API)
+    // 3. CAREER STORAGE (SOLO & TEAM)
+    // =========================================================================
+    const STORAGE_KEY = "halal_sky_quiz_career_v1";
+
+    function loadCareerData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            soloXp: Number(parsed.soloXp) || 0,
+            soloMissions: Number(parsed.soloMissions) || 0,
+            teamName: parsed.teamName || "Halal Sky Squad",
+            teamXp: Number(parsed.teamXp) || 0,
+            teamMissions: Number(parsed.teamMissions) || 0,
+            members: Array.isArray(parsed.members) && parsed.members.length >= 2
+              ? parsed.members
+              : [
+                  { name: "Aiman", points: 0, correct: 0, answered: 0 },
+                  { name: "Nurul", points: 0, correct: 0, answered: 0 },
+                  { name: "Faris", points: 0, correct: 0, answered: 0 },
+                  { name: "Hana", points: 0, correct: 0, answered: 0 }
+                ]
+          };
+        }
+      } catch (_) {}
+      return {
+        soloXp: 0,
+        soloMissions: 0,
+        teamName: "Halal Sky Squad",
+        teamXp: 0,
+        teamMissions: 0,
+        members: [
+          { name: "Aiman", points: 0, correct: 0, answered: 0 },
+          { name: "Nurul", points: 0, correct: 0, answered: 0 },
+          { name: "Faris", points: 0, correct: 0, answered: 0 },
+          { name: "Hana", points: 0, correct: 0, answered: 0 }
+        ]
+      };
+    }
+
+    function saveCareerData(data) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      } catch (_) {}
+    }
+
+    let careerData = loadCareerData();
+
+    function getRankForXp(xp) {
+      let current = CAREER_RANKS[0];
+      for (const r of CAREER_RANKS) {
+        if (xp >= r.minXp) current = r;
+      }
+      const span = Math.max(1, current.nextXp - current.minXp);
+      const pct = Math.max(0, Math.min(100, ((xp - current.minXp) / span) * 100));
+      return { title: current.title, pct, nextXp: current.nextXp };
+    }
+
+    function parseTeamMembersInput(rawStr) {
+      const names = rawStr
+        .split(",")
+        .map((s) => s.trim())
+        .filter(Boolean)
+        .slice(0, 6);
+      if (names.length < 2) {
+        return ["Auditor 1", "Auditor 2", "Auditor 3"];
+      }
+      return names;
+    }
+
+    // =========================================================================
+    // 4. SOUND EFFECTS (WEB AUDIO API)
     // =========================================================================
     let soundEnabled = true;
     let audioCtx = null;
@@ -1073,7 +1329,7 @@
     }
 
     // =========================================================================
-    // 4. SHUFFLE UTILITY (FISHER-YATES) FOR RANDOM A/B/C/D ANSWERS
+    // 5. SHUFFLE UTILITY (FISHER-YATES) FOR RANDOM A/B/C/D ANSWERS
     // =========================================================================
     function shuffleArray(arr) {
       const copy = arr.slice();
@@ -1106,7 +1362,7 @@
     }
 
     // =========================================================================
-    // 5. GAME STATE & 3D PERSPECTIVE FLIGHT ENGINE
+    // 6. GAME STATE & 3D PERSPECTIVE FLIGHT ENGINE
     // =========================================================================
     const canvas = document.getElementById("gameCanvas");
     const ctx = canvas.getContext("2d");
@@ -1128,14 +1384,18 @@
 
     const state = {
       mode: "menu", // "menu" | "flying" | "quiz" | "ended"
+      careerMode: "solo", // "solo" | "team"
+      teamName: careerData.teamName,
+      squadMembers: ["Aiman", "Nurul", "Faris", "Hana"],
+      memberStats: {},
       difficulty: "easy",
       score: 0,
       streak: 0,
       bestStreak: 0,
       questionIndex: 0, // 0..7
       questionOrder: [],
-      planeX: 0, // normalized -1..1 across sky corridor
-      planeY: 0.12, // normalized -0.75..0.65 vertical in corridor
+      planeX: 0,
+      planeY: 0.14,
       roll: 0,
       pitch: 0,
       worldZ: 0,
@@ -1239,11 +1499,38 @@
     joystickZone.addEventListener("pointercancel", releaseJoystick);
 
     // =========================================================================
-    // 6. HUD & FLOW CONTROL
+    // 7. CAREER UI, MODE SELECTION & HUD
     // =========================================================================
     const startOverlay = document.getElementById("startOverlay");
     const quizOverlay = document.getElementById("quizOverlay");
     const endOverlay = document.getElementById("endOverlay");
+    const teamSetupBox = document.getElementById("teamSetupBox");
+    const soloCareerBanner = document.getElementById("soloCareerBanner");
+
+    function refreshCareerPreview() {
+      const soloInfo = getRankForXp(careerData.soloXp);
+      document.getElementById("soloRankTitle").textContent = `Solo Rank: ${soloInfo.title}`;
+      document.getElementById("soloXpSummary").textContent = `${careerData.soloXp} XP • ${careerData.soloMissions} Missions`;
+      document.getElementById("soloXpBar").style.width = `${soloInfo.pct}%`;
+
+      const teamInfo = getRankForXp(careerData.teamXp);
+      document.getElementById("teamRankSummary").textContent = `Team Rank: ${teamInfo.title} (${careerData.teamXp} XP)`;
+    }
+    refreshCareerPreview();
+
+    document.querySelectorAll(".mode-option").forEach((el) => {
+      el.addEventListener("click", () => {
+        document.querySelectorAll(".mode-option").forEach((o) => o.classList.remove("selected"));
+        el.classList.add("selected");
+        state.careerMode = el.dataset.mode;
+        const isTeam = state.careerMode === "team";
+        teamSetupBox.classList.toggle("show", isTeam);
+        soloCareerBanner.style.display = isTeam ? "none" : "block";
+        document.getElementById("btnStartFlight").textContent = isTeam
+          ? "Launch Team Career Flight"
+          : "Launch Solo Career Flight";
+      });
+    });
 
     document.querySelectorAll(".diff-option").forEach((el) => {
       el.addEventListener("click", () => {
@@ -1251,6 +1538,14 @@
         el.classList.add("selected");
         state.difficulty = el.dataset.diff;
       });
+    });
+
+    document.getElementById("btnModeMenu").addEventListener("click", () => {
+      state.mode = "menu";
+      quizOverlay.classList.add("hidden");
+      endOverlay.classList.add("hidden");
+      refreshCareerPreview();
+      startOverlay.classList.remove("hidden");
     });
 
     document.getElementById("btnSound").addEventListener("click", () => {
@@ -1270,11 +1565,24 @@
       startNewFlight();
     });
 
+    document.getElementById("btnChangeModeEnd").addEventListener("click", () => {
+      state.mode = "menu";
+      endOverlay.classList.add("hidden");
+      refreshCareerPreview();
+      startOverlay.classList.remove("hidden");
+    });
+
     document.getElementById("btnCopyResult").addEventListener("click", () => {
       const correctCount = state.history.filter((h) => h.isCorrect).length;
+      const rankLabel = state.careerMode === "team"
+        ? getRankForXp(careerData.teamXp).title
+        : getRankForXp(careerData.soloXp).title;
+      const modeHeader = state.careerMode === "team"
+        ? `Team Career (${state.teamName})`
+        : "Solo Career";
       const summaryText =
-        `HALAL SKY QUIZ: AUDIT FLIGHT (${DIFFICULTIES[state.difficulty].label})\n` +
-        `Score: ${state.score} | Accuracy: ${correctCount}/${AUDIT_QUESTIONS.length} | Best Streak: ${state.bestStreak}`;
+        `HALAL SKY QUIZ: AUDIT FLIGHT — ${modeHeader} [${DIFFICULTIES[state.difficulty].label}]\n` +
+        `Score: ${Math.round(state.score)} | Accuracy: ${correctCount}/${AUDIT_QUESTIONS.length} | Best Streak: ${state.bestStreak} | Rank: ${rankLabel}`;
       navigator.clipboard?.writeText(summaryText).then(() => {
         const btn = document.getElementById("btnCopyResult");
         const prev = btn.textContent;
@@ -1283,16 +1591,43 @@
       }).catch(() => {});
     });
 
+    function getCurrentAuditorName() {
+      if (state.careerMode !== "team" || state.squadMembers.length === 0) {
+        return "Solo Auditor";
+      }
+      return state.squadMembers[state.questionIndex % state.squadMembers.length];
+    }
+
     function updateHud() {
       const env = ENVIRONMENTS[Math.min(state.questionIndex, ENVIRONMENTS.length - 1)];
+      const isTeam = state.careerMode === "team";
+      const activeRank = isTeam
+        ? getRankForXp(careerData.teamXp).title
+        : getRankForXp(careerData.soloXp).title;
+
+      document.getElementById("hudScoreLabel").textContent = isTeam ? `${state.teamName} Score` : "Solo Score";
       document.getElementById("hudScore").textContent = Math.round(state.score);
       document.getElementById("hudQuestion").textContent = `${Math.min(state.questionIndex + (state.mode === "quiz" ? 1 : 0), AUDIT_QUESTIONS.length)} / ${AUDIT_QUESTIONS.length}`;
       document.getElementById("hudStreak").textContent = state.streak;
+      document.getElementById("hudCareerRank").textContent = activeRank.split(" ").slice(-2).join(" ");
       document.getElementById("hudEnvShort").textContent = env.short;
-      document.getElementById("envBanner").textContent = `Sector ${env.short} • ${env.name}`;
+
+      const turnText = isTeam ? ` • Turn: ${getCurrentAuditorName()}` : " • Solo Career";
+      document.getElementById("envBanner").textContent = `Sector ${env.short} • ${env.name}${turnText}`;
     }
 
     function startNewFlight() {
+      const customTeamName = (document.getElementById("teamNameInput").value || "").trim();
+      state.teamName = customTeamName || "Halal Sky Squad";
+      state.squadMembers = parseTeamMembersInput(document.getElementById("teamMembersInput").value || "");
+      careerData.teamName = state.teamName;
+      saveCareerData(careerData);
+
+      state.memberStats = {};
+      state.squadMembers.forEach((name) => {
+        state.memberStats[name] = { points: 0, correct: 0, answered: 0 };
+      });
+
       state.score = 0;
       state.streak = 0;
       state.bestStreak = 0;
@@ -1317,9 +1652,10 @@
     }
 
     // =========================================================================
-    // 7. QUIZ MODAL LOGIC (15s TIMER + RANDOMIZED A/B/C/D CHOICES)
+    // 8. QUIZ MODAL LOGIC (15s TIMER + RANDOMIZED A/B/C/D CHOICES)
     // =========================================================================
     const quizProgressEl = document.getElementById("quizProgress");
+    const activeAuditorTagEl = document.getElementById("activeAuditorTag");
     const quizTimerTextEl = document.getElementById("quizTimerText");
     const quizTimerBarEl = document.getElementById("quizTimerBar");
     const quizQuestionEl = document.getElementById("quizQuestion");
@@ -1337,15 +1673,20 @@
       const qObj = state.questionOrder[state.questionIndex];
       const built = buildShuffledChoices(qObj);
       const gateInfo = state.passedGateColor || GATE_COLORS[0];
+      const auditorName = getCurrentAuditorName();
 
       state.activeQuiz = {
         questionObj: qObj,
         choices: built.choices,
         correctIndex: built.correctIndex,
-        gateInfo
+        gateInfo,
+        auditorName
       };
 
       quizProgressEl.textContent = `Audit Check ${state.questionIndex + 1} of ${AUDIT_QUESTIONS.length} • ${gateInfo.name} Gate`;
+      activeAuditorTagEl.textContent = state.careerMode === "team"
+        ? `Squad Flyer: ${auditorName}`
+        : "Solo Career Auditor";
       quizQuestionEl.textContent = qObj.question;
       quizTimerTextEl.textContent = "15.0s";
       quizTimerTextEl.classList.remove("urgent");
@@ -1375,7 +1716,7 @@
       if (state.mode !== "quiz" || state.quizAnswered || !state.activeQuiz) return;
       state.quizAnswered = true;
 
-      const { questionObj, choices, correctIndex } = state.activeQuiz;
+      const { questionObj, choices, correctIndex, auditorName } = state.activeQuiz;
       const selectedChoice = choices[choiceIdx];
       const correctChoice = choices[correctIndex];
       const isCorrect = Boolean(selectedChoice && selectedChoice.isCorrect);
@@ -1402,14 +1743,20 @@
         state.score += earned;
         sfxCorrect();
         feedbackStatusEl.style.color = "#4ade80";
-        feedbackStatusEl.textContent = `✓ Verified (${selectedChoice.letter})! +${earned} pts`;
+        feedbackStatusEl.textContent = `✓ Verified (${selectedChoice.letter}) by ${auditorName}! +${earned} pts`;
       } else {
         state.streak = 0;
         sfxWrong();
         feedbackStatusEl.style.color = "#f87171";
         feedbackStatusEl.textContent = selectedChoice
-          ? `✗ Incorrect (${selectedChoice.letter}) — Correct Answer: ${correctChoice.letter}`
-          : `✗ Time Expired — Correct Answer: ${correctChoice.letter}`;
+          ? `✗ Incorrect (${selectedChoice.letter}) by ${auditorName} — Correct: ${correctChoice.letter}`
+          : `✗ Time Expired (${auditorName}) — Correct: ${correctChoice.letter}`;
+      }
+
+      if (state.careerMode === "team" && state.memberStats[auditorName]) {
+        state.memberStats[auditorName].answered += 1;
+        state.memberStats[auditorName].points += earned;
+        if (isCorrect) state.memberStats[auditorName].correct += 1;
       }
 
       feedbackNoteEl.innerHTML = `<strong>${correctChoice.letter}:</strong> ${correctChoice.text}<br /><br />${questionObj.note}`;
@@ -1417,6 +1764,7 @@
 
       state.history.push({
         number: state.questionIndex + 1,
+        auditorName,
         question: questionObj.question,
         chosenLetter: selectedChoice ? selectedChoice.letter : "TIME",
         correctLetter: correctChoice.letter,
@@ -1451,31 +1799,86 @@
     function showEndScorecard() {
       state.mode = "ended";
       const correctCount = state.history.filter((h) => h.isCorrect).length;
+      const pct = Math.round((correctCount / AUDIT_QUESTIONS.length) * 100);
+      const xpEarned = Math.round(state.score * 0.5 + correctCount * 60);
+      const isTeam = state.careerMode === "team";
+
+      if (isTeam) {
+        careerData.teamXp += xpEarned;
+        careerData.teamMissions += 1;
+        careerData.members = state.squadMembers.map((name) => {
+          const st = state.memberStats[name] || { points: 0, correct: 0, answered: 0 };
+          return {
+            name,
+            points: st.points,
+            correct: st.correct,
+            answered: st.answered
+          };
+        });
+      } else {
+        careerData.soloXp += xpEarned;
+        careerData.soloMissions += 1;
+      }
+      saveCareerData(careerData);
+
+      const currentRank = isTeam
+        ? getRankForXp(careerData.teamXp).title
+        : getRankForXp(careerData.soloXp).title;
+
+      document.getElementById("endBadge").textContent = isTeam
+        ? `Team Career Complete • ${state.teamName} (+${xpEarned} Team XP)`
+        : `Solo Career Complete • +${xpEarned} Solo XP`;
+      document.getElementById("endTitle").textContent = isTeam
+        ? `${state.teamName.toUpperCase()} SCORECARD`
+        : "SOLO CAREER SCORECARD";
+      document.getElementById("endRankSubtitle").textContent =
+        `Accuracy: ${pct}% (${correctCount}/${AUDIT_QUESTIONS.length}) on ${DIFFICULTIES[state.difficulty].label} • Career Rank: ${currentRank}`;
+
+      document.getElementById("finalScoreLabel").textContent = isTeam ? "Team Score" : "Mission Score";
       document.getElementById("finalScore").textContent = Math.round(state.score);
       document.getElementById("finalAccuracy").textContent = `${correctCount} / ${AUDIT_QUESTIONS.length}`;
       document.getElementById("finalBestStreak").textContent = state.bestStreak;
+      document.getElementById("finalCareerRank").textContent = currentRank;
 
-      const pct = Math.round((correctCount / AUDIT_QUESTIONS.length) * 100);
-      document.getElementById("endRankSubtitle").textContent =
-        `Audit Accuracy: ${pct}% (${correctCount}/${AUDIT_QUESTIONS.length}) on ${DIFFICULTIES[state.difficulty].label} mode across all 8 sectors.`;
+      const teamRosterSection = document.getElementById("teamRosterSection");
+      const rosterGrid = document.getElementById("rosterGrid");
+      if (isTeam) {
+        teamRosterSection.style.display = "block";
+        rosterGrid.innerHTML = "";
+        state.squadMembers.forEach((name) => {
+          const st = state.memberStats[name] || { points: 0, correct: 0, answered: 0 };
+          const card = document.createElement("div");
+          card.className = "roster-card";
+          card.innerHTML = `
+            <strong>${name}</strong><br />
+            <span style="color:#7dd3fc;">${Math.round(st.points)} pts</span> •
+            <span style="color:#4ade80;">${st.correct}/${st.answered} right</span>
+          `;
+          rosterGrid.appendChild(card);
+        });
+      } else {
+        teamRosterSection.style.display = "none";
+      }
 
       const reviewList = document.getElementById("reviewList");
       reviewList.innerHTML = "";
       state.history.forEach((item) => {
         const div = document.createElement("div");
         div.className = `review-item ${item.isCorrect ? "ok" : "bad"}`;
+        const who = isTeam ? ` [${item.auditorName}]` : "";
         div.innerHTML = `
-          <strong>Q${item.number} (${item.isCorrect ? "PASS" : "REVIEW"} • Answer ${item.correctLetter}):</strong> ${item.question}<br />
+          <strong>Q${item.number}${who} (${item.isCorrect ? "PASS" : "REVIEW"} • Answer ${item.correctLetter}):</strong> ${item.question}<br />
           <span style="color:#94a3b8;">Correct: ${item.correctText}</span>
         `;
         reviewList.appendChild(div);
       });
 
+      refreshCareerPreview();
       endOverlay.classList.remove("hidden");
     }
 
     // =========================================================================
-    // 8. 3D PERSPECTIVE RENDERING & FLIGHT LOOP
+    // 9. 3D PERSPECTIVE RENDERING & FLIGHT LOOP
     // =========================================================================
     function project3D(xWorld, yWorld, zDist) {
       const fov = Math.min(width, height) * 0.92;
@@ -1486,8 +1889,7 @@
       return { sx, sy, scale };
     }
 
-    function drawEnvironment(env, dt, speed) {
-      // Sky gradient
+    function drawEnvironment(env) {
       const skyGrad = ctx.createLinearGradient(0, 0, 0, height * 0.62);
       skyGrad.addColorStop(0, env.skyTop);
       skyGrad.addColorStop(0.58, env.skyMid);
@@ -1495,7 +1897,6 @@
       ctx.fillStyle = skyGrad;
       ctx.fillRect(0, 0, width, height);
 
-      // Sun / celestial orb
       const sunX = width * 0.5 + state.planeX * -85;
       const sunY = height * 0.27 - state.planeY * 45;
       const sunRadius = Math.max(24, Math.min(width, height) * 0.055);
@@ -1508,7 +1909,6 @@
       ctx.arc(sunX, sunY, sunRadius * 3.4, 0, Math.PI * 2);
       ctx.fill();
 
-      // Aurora ribbon on Aurora Polar Ridge
       if (env.feature === "aurora") {
         ctx.save();
         const grad = ctx.createLinearGradient(0, height * 0.08, width, height * 0.34);
@@ -1530,7 +1930,6 @@
         ctx.restore();
       }
 
-      // Ground / terrain plane below horizon
       const horizonY = height * 0.56 - state.planeY * 60;
       const groundGrad = ctx.createLinearGradient(0, horizonY, 0, height);
       groundGrad.addColorStop(0, env.fogColor);
@@ -1539,7 +1938,6 @@
       ctx.fillStyle = groundGrad;
       ctx.fillRect(0, horizonY, width, height - horizonY);
 
-      // Scrolling corridor guide stripes on terrain
       const corridorHalfW = 420;
       for (let i = 0; i < 16; i++) {
         const z1 = ((i / 16) * 2400 + (state.worldZ % 150)) % 2400 + 80;
@@ -1563,7 +1961,6 @@
       }
       ctx.globalAlpha = 1;
 
-      // 3D Scenery landmarks along sides
       for (let i = state.scenerySeed.length - 1; i >= 0; i--) {
         const item = state.scenerySeed[i];
         const z = ((item.zNorm * 2500 + (state.worldZ % 2500)) % 2500) + 60;
@@ -1621,14 +2018,12 @@
         ctx.shadowColor = gColor.hex;
         ctx.shadowBlur = 22 * Math.min(1.6, proj.scale * 1.4);
 
-        // Outer glowing ring
         ctx.strokeStyle = gColor.hex;
         ctx.lineWidth = Math.max(3, 8 * proj.scale);
         ctx.beginPath();
         ctx.arc(proj.sx, proj.sy, r, 0, Math.PI * 2);
         ctx.stroke();
 
-        // Inner subtle translucent fill
         ctx.fillStyle = gColor.glow;
         ctx.globalAlpha = 0.22;
         ctx.beginPath();
@@ -1636,7 +2031,6 @@
         ctx.fill();
         ctx.globalAlpha = 1;
 
-        // Gate label badge above ring
         if (proj.scale > 0.14) {
           const fontSize = Math.max(10, Math.round(16 * proj.scale));
           ctx.font = `800 ${fontSize}px Inter, sans-serif`;
@@ -1656,7 +2050,6 @@
       ctx.translate(px, py);
       ctx.rotate(state.roll * 0.36);
 
-      // Engine thruster glow
       const flameLen = state.boostActive ? 34 : 20;
       const flameGrad = ctx.createLinearGradient(0, 18, 0, 18 + flameLen);
       flameGrad.addColorStop(0, "#ffffff");
@@ -1670,7 +2063,6 @@
       ctx.closePath();
       ctx.fill();
 
-      // Main wings
       ctx.fillStyle = "#e2e8f0";
       ctx.beginPath();
       ctx.moveTo(0, -10);
@@ -1682,11 +2074,10 @@
       ctx.closePath();
       ctx.fill();
 
-      // Fuselage
       const bodyGrad = ctx.createLinearGradient(0, -34, 0, 24);
       bodyGrad.addColorStop(0, "#ffffff");
-      bodyGrad.addColorStop(0.55, "#38bdf8");
-      bodyGrad.addColorStop(1, "#0369a1");
+      bodyGrad.addColorStop(0.55, state.careerMode === "team" ? "#a78bfa" : "#38bdf8");
+      bodyGrad.addColorStop(1, state.careerMode === "team" ? "#6d28d9" : "#0369a1");
       ctx.fillStyle = bodyGrad;
       ctx.beginPath();
       ctx.moveTo(0, -36);
@@ -1696,13 +2087,11 @@
       ctx.closePath();
       ctx.fill();
 
-      // Canopy
       ctx.fillStyle = "#0f172a";
       ctx.beginPath();
       ctx.ellipse(0, -11, 5.2, 10, 0, 0, Math.PI * 2);
       ctx.fill();
 
-      // Tail fins
       ctx.fillStyle = "#0284c7";
       ctx.beginPath();
       ctx.moveTo(0, 10);
@@ -1750,11 +2139,9 @@
         state.worldZ += forwardSpeed * dt;
         state.gateZ -= forwardSpeed * dt;
 
-        // Check gate plane crossing
         if (!state.gatePassedThisLeg && state.gateZ <= 120) {
           state.gatePassedThisLeg = true;
 
-          // Determine closest lane among the 4 gates (-0.75, -0.25, +0.25, +0.75)
           const laneTargets = [-0.72, -0.24, 0.24, 0.72];
           let closestIdx = 0;
           let bestDist = Infinity;
@@ -1788,12 +2175,11 @@
           }
         }
       } else {
-        // Gentle idle scenery drift on menu or end screen
         state.worldZ += diffCfg.speed * 0.35 * dt;
         state.roll = Math.sin(performance.now() * 0.0014) * 0.14;
       }
 
-      drawEnvironment(env, dt, diffCfg.speed);
+      drawEnvironment(env);
       drawSkyGates();
       drawAircraft();
     }
